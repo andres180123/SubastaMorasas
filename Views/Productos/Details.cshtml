@@ -1,0 +1,86 @@
+@model SubastaMorasas.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del producto";
+}
+
+<section class="producto-detalle">
+
+    <div class="detalle-container">
+
+        <div class="detalle-imagen">
+            📦
+        </div>
+
+        <div class="detalle-info">
+
+            <span class="detalle-categoria">
+                @(Model.Categoria ?? "Sin categoría")
+            </span>
+
+            <h1>
+                @Model.Nombre
+            </h1>
+
+            <p class="detalle-descripcion">
+                @(Model.Descripcion ?? "Este producto no tiene descripción.")
+            </p>
+
+            <div class="detalle-datos">
+
+                <div>
+                    <strong>Marca</strong>
+                    <span>
+                        @(Model.Marca ?? "No especificada")
+                    </span>
+                </div>
+
+                <div>
+                    <strong>Stock disponible</strong>
+                    <span>
+                        @Model.Stock unidades
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="detalle-precio">
+
+                <span>Precio base</span>
+
+                <strong>
+                    $@Model.PrecioBase
+                </strong>
+
+            </div>
+
+            <div class="detalle-estado">
+    <span class="estado-activa">
+        🟢 Subasta disponible
+    </span>
+
+    <span>
+        📦 @Model.Stock unidades disponibles
+    </span>
+</div>
+
+            <div class="detalle-botones">
+
+                <a asp-controller="Subastas"
+                   asp-action="Index"
+                   class="btn-primary-subasta">
+                    🔨 Ver subastas
+                </a>
+
+               <a asp-controller="Productos"
+   asp-action="Index"
+                   class="btn-secondary-subasta">
+                    ← Volver a productos
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

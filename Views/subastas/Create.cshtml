@@ -1,0 +1,236 @@
+@using SubastaMorasas.Models
+
+@{
+    ViewData["Title"] = "Crear subasta";
+}
+<div class="crear-subasta-page">
+
+    <div class="crear-subasta-card">
+
+        <div class="crear-subasta-header">
+            <div class="icono-subasta">🔨</div>
+
+            <div>
+                <h1>Crear nueva subasta</h1>
+                <p>Registra una nueva subasta para un producto.</p>
+            </div>
+        </div>
+
+        <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <!-- CLIENTE -->
+            <div class="campo-subasta">
+                <label>
+                    👤 Cliente
+                </label>
+
+                <select name="IdCliente" required>
+                    <option value="">Seleccione un cliente</option>
+
+                    @foreach (var cliente in ViewBag.Clientes)
+                    {
+                        <option value="@cliente.IdCliente">
+                            @cliente.Nombre @cliente.Apellido
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- EMPLEADO -->
+            <div class="campo-subasta">
+                <label>
+                    👷 Empleado
+                </label>
+
+                <select name="IdEmpleado" required>
+                    <option value="">Seleccione un empleado</option>
+
+                    @foreach (var empleado in ViewBag.Empleados)
+                    {
+                        <option value="@empleado.IdEmpleado">
+                            @empleado.Nombre
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- PRODUCTO -->
+            <div class="campo-subasta">
+                <label>
+                    📦 Producto
+                </label>
+
+                <select name="IdProducto" required>
+                    <option value="">Seleccione un producto</option>
+
+                    @foreach (var producto in ViewBag.Productos)
+                    {
+                        <option value="@producto.IdProducto">
+                            @producto.Nombre - $@producto.PrecioBase
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- CANTIDAD -->
+            <div class="campo-subasta">
+                <label>
+                    🔢 Cantidad
+                </label>
+
+                <input type="number"
+                       name="Cantidad"
+                       min="1"
+                       value="1"
+                       required />
+            </div>
+
+            <!-- FECHA -->
+            <div class="campo-subasta">
+                <label>
+                    📅 Fecha
+                </label>
+
+                <input type="date"
+                       name="Fecha"
+                       value="@DateTime.Now.ToString("yyyy-MM-dd")"
+                       required />
+            </div>
+<!-- DURACIÓN -->
+<div class="campo-subasta">
+    <label>
+        ⏱️ Duración de la subasta
+    </label>
+
+    <select name="DuracionHoras" required>
+        <option value="15">15 minutos</option>
+        <option value="6">6 horas</option>
+    </select>
+</div>
+            <!-- BOTONES -->
+            <div class="botones-subasta">
+
+                <button type="submit" class="btn-crear-subasta">
+                    🔨 Crear subasta
+                </button>
+
+                <a asp-action="Index" class="btn-cancelar-subasta">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<style>
+
+    .crear-subasta-page {
+        min-height: 100vh !important;
+        padding: 50px 20px !important;
+        background: #f4f7fb !important;
+        box-sizing: border-box !important;
+    }
+
+    .crear-subasta-card {
+        width: 100% !important;
+        max-width: 850px !important;
+        margin: 0 auto !important;
+        background: #ffffff !important;
+        border-radius: 18px !important;
+        padding: 35px 45px !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.10) !important;
+        box-sizing: border-box !important;
+    }
+
+    .crear-subasta-header {
+        display: flex !important;
+        align-items: center !important;
+        gap: 20px !important;
+        margin-bottom: 30px !important;
+        padding-bottom: 25px !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+    .icono-subasta {
+        width: 65px !important;
+        height: 65px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #fff3d6 !important;
+        border-radius: 15px !important;
+        font-size: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .crear-subasta-header h1 {
+        margin: 0 !important;
+        font-size: 32px !important;
+        color: #111827 !important;
+    }
+
+    .crear-subasta-header p {
+        margin: 7px 0 0 !important;
+        color: #6b7280 !important;
+        font-size: 16px !important;
+    }
+
+    .campo-subasta {
+        margin-bottom: 22px !important;
+    }
+
+    .campo-subasta label {
+        display: block !important;
+        margin-bottom: 8px !important;
+        font-weight: 600 !important;
+        color: #1f2937 !important;
+    }
+
+    .campo-subasta select,
+    .campo-subasta input {
+        width: 100% !important;
+        padding: 13px 15px !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 9px !important;
+        font-size: 15px !important;
+        background: white !important;
+        box-sizing: border-box !important;
+    }
+
+    .botones-subasta {
+        display: flex !important;
+        gap: 15px !important;
+        margin-top: 30px !important;
+        padding-top: 25px !important;
+        border-top: 1px solid #e5e7eb !important;
+    }
+
+    .btn-crear-subasta {
+        border: none !important;
+        background: #f59e0b !important;
+        color: #111827 !important;
+        padding: 13px 25px !important;
+        border-radius: 9px !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+    }
+
+    .btn-cancelar-subasta {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 13px 25px !important;
+        border-radius: 9px !important;
+        border: 1px solid #d1d5db !important;
+        color: #374151 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        background: white !important;
+    }
+</style>

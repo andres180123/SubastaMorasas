@@ -1,0 +1,3673 @@
+
+   /* =========================================
+   PÁGINA SUBASTAS
+   ========================================= */
+
+.subastas-page {
+    min-height: 70vh;
+    padding: 70px 7%;
+    background: var(--fondo);
+}
+
+.subastas-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.subastas-badge {
+    display: inline-block;
+
+    background: #dbeafe;
+    color: var(--azul-principal);
+
+    padding: 8px 18px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+.subastas-header h1 {
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.subastas-header p {
+    color: #6b7280;
+    font-size: 18px;
+}
+
+
+/* GRID */
+
+.subastas-grid {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* TARJETA */
+
+.subasta-card {
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+.subasta-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.12);
+}
+
+.subasta-card-header {
+    background: #1d4ed8;
+
+    color: white;
+
+    padding: 18px 22px;
+
+    font-weight: bold;
+}
+
+.subasta-card-body {
+    padding: 25px;
+}
+
+.subasta-card-body h2 {
+    margin-top: 0;
+
+    font-size: 23px;
+}
+
+.subasta-card-body p {
+    color: #6b7280;
+
+    margin: 12px 0;
+}
+
+.subasta-total {
+    margin: 25px 0;
+
+    padding: 18px;
+
+    background: #f3f4f6;
+
+    border-radius: 10px;
+}
+
+.subasta-total span {
+    display: block;
+
+    color: #6b7280;
+
+    margin-bottom: 5px;
+}
+
+.subasta-total strong {
+    font-size: 25px;
+
+    color: var(--texto);
+}
+
+
+/* BOTÓN */
+
+.btn-ver-subasta {
+    display: block;
+
+    text-align: center;
+
+    text-decoration: none !important;
+
+    background: var(--dorado);
+
+    color: var(--texto) !important;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-ver-subasta:hover {
+    background: var(--dorado-hover);
+
+    transform: translateY(-2px);
+}
+
+
+/* SIN SUBASTAS */
+
+.sin-subastas {
+    max-width: 600px;
+
+    margin: auto;
+
+    text-align: center;
+
+    background: white;
+
+    padding: 60px 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.08);
+}
+
+.sin-subastas-icon {
+    font-size: 60px;
+
+    margin-bottom: 15px;
+}
+
+.sin-subastas h2 {
+    margin-bottom: 10px;
+}
+
+.sin-subastas p {
+    color: #6b7280;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .subastas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subastas-header h1 {
+        font-size: 34px;
+    }
+}
+/* =========================================
+   PAGINA PRODUCTOS
+   ========================================= */
+
+.productos-page {
+    padding: 60px 7%;
+    min-height: 70vh;
+    background:var(--fondo);
+}
+
+.productos-header {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.productos-etiqueta {
+    display: inline-block;
+
+    color: var(--azul-principal);
+    font-size: 14px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.productos-header h1 {
+    margin: 0;
+
+    font-size: 40px;
+    color: var(--azul-principal);
+}
+
+.productos-header p {
+    margin-top: 10px;
+
+    color: #6b7280;
+    font-size: 17px;
+}
+
+.btn-ver-todos {
+    display: inline-block;
+
+    padding: 12px 22px;
+
+    background: #2450d8;
+    color: white !important;
+
+    border-radius: 8px;
+
+    text-decoration: none !important;
+    font-weight: bold;
+}
+
+.btn-ver-todos:hover {
+    background: #1d4ed8;
+}
+
+
+/* GRID */
+
+.productos-grid {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* TARJETA */
+
+.producto-card {
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.07);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* IMAGEN */
+
+.producto-imagen {
+    height: 210px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #dbeafe;
+
+    font-size: 90px;
+}
+
+
+/* CONTENIDO */
+
+.producto-body {
+    padding: 25px;
+}
+
+.producto-categoria {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.producto-body h2 {
+    margin: 15px 0 10px;
+
+    font-size: 24px;
+
+    color: var(--texto);
+}
+
+.producto-descripcion {
+    min-height: 50px;
+
+    color: #6b7280;
+
+    line-height: 1.5;
+}
+
+
+/* DATOS */
+
+.producto-dato {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+}
+
+.producto-dato span {
+    color: #6b7280;
+}
+
+.producto-dato strong {
+    color: var(--texto);
+}
+
+
+/* PRECIO */
+
+.producto-precio {
+    margin: 20px 0;
+
+    padding: 15px;
+
+    background: #fff7ed;
+
+    border-radius: 10px;
+}
+
+.producto-precio span {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 13px;
+}
+
+.producto-precio strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #ea580c;
+
+    font-size: 27px;
+}
+
+
+/* BOTON */
+
+.producto-body .btn-producto {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    box-sizing: border-box;
+
+    background: #2450d8;
+
+    color: white !important;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    text-decoration: none !important;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.producto-body .btn-producto:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .productos-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .productos-header h1 {
+        font-size: 32px;
+    }
+
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* GRID */
+
+.productos-grid {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* TARJETA */
+
+.producto-card {
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* IMAGEN */
+
+.producto-image {
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 75px;
+
+    background: #dbeafe;
+}
+
+
+/* CONTENIDO */
+
+.producto-body {
+    padding: 25px;
+}
+
+.producto-categoria {
+    color: #2563eb;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.producto-body h2 {
+    font-size: 23px;
+
+    margin: 10px 0;
+}
+
+.producto-descripcion {
+    color: #6b7280;
+
+    line-height: 1.5;
+
+    min-height: 45px;
+}
+
+.producto-marca,
+.producto-stock {
+    margin-top: 12px;
+
+    color: #4b5563;
+}
+
+
+/* PRECIO */
+
+.producto-precio {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #f3f4f6;
+
+    border-radius: 10px;
+}
+
+.producto-precio span {
+    display: block;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+.producto-precio strong {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 25px;
+
+    color: var(--texto);
+}
+
+
+/* BOTÓN */
+.auction-button {
+    display: inline-block;
+    position: relative;
+    z-index: 10;
+
+    padding: 14px 30px;
+
+    background: #2450d8;
+    color: white !important;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.auction-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .productos-header h1 {
+        font-size: 35px;
+    }
+}
+/* =========================================
+   DETALLE PRODUCTO
+   ========================================= */
+
+.producto-detalle {
+    min-height: 70vh;
+
+    padding: 80px 7%;
+
+    background: var(--fondo);
+}
+
+.detalle-container {
+    max-width: 1100px;
+
+    margin: auto;
+
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0, 0, 0, 0.10);
+}
+
+
+/* IMAGEN */
+
+.detalle-imagen {
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #dbeafe;
+
+    font-size: 150px;
+}
+
+
+/* INFORMACIÓN */
+
+.detalle-info {
+    padding: 55px;
+}
+
+.detalle-categoria {
+    display: inline-block;
+
+    padding: 7px 15px;
+
+    border-radius: 20px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+.detalle-info h1 {
+    font-size: 42px;
+
+    margin: 20px 0;
+}
+
+.detalle-descripcion {
+    color: #6b7280;
+
+    line-height: 1.7;
+
+    font-size: 17px;
+}
+
+
+/* DATOS */
+
+.detalle-datos {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.detalle-datos div {
+    padding: 18px;
+
+    background: #f3f4f6;
+
+    border-radius: 10px;
+}
+
+.detalle-datos strong {
+    display: block;
+
+    margin-bottom: 7px;
+}
+
+.detalle-datos span {
+    color: #6b7280;
+}
+
+
+/* PRECIO */
+
+.detalle-precio {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    background: #fff7ed;
+}
+
+.detalle-precio span {
+    display: block;
+
+    color: #6b7280;
+}
+
+.detalle-precio strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #ea580c;
+
+    font-size: 32px;
+}
+
+
+/* BOTONES */
+
+.detalle-botones {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.btn-primary-subasta,
+.btn-secondary-subasta {
+    padding: 13px 20px;
+
+    border-radius: 8px;
+
+    text-decoration: none !important;
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.btn-primary-subasta {
+    background: var(--dorado);
+
+    color: var(--texto) !important;
+}
+
+.btn-secondary-subasta {
+    border: 1px solid #d1d5db;
+
+    color: #374151 !important;
+}
+
+.btn-primary-subasta:hover {
+    background: var(--dorado-hover);
+}
+
+.btn-secondary-subasta:hover {
+    background: #f3f4f6;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .detalle-container {
+        grid-template-columns: 1fr;
+    }
+
+    .detalle-imagen {
+        min-height: 300px;
+    }
+
+    .detalle-info {
+        padding: 30px;
+    }
+
+    .detalle-info h1 {
+        font-size: 32px;
+    }
+
+    .detalle-botones {
+        flex-direction: column;
+    }
+}
+/* =========================================
+   NAVBAR SUBASTAMORASAS
+   ========================================= */
+
+.subasta-navbar {
+    background: var(--blanco);
+
+    min-height: 70px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.subasta-navbar .nav-link {
+    color: var(--azul-oscuro) !important;
+
+    font-weight: 600;
+
+    padding: 10px 15px !important;
+
+    border-radius: 8px;
+
+    transition: all 0.25s ease;
+}
+
+.subasta-navbar .nav-link:hover {
+    color: var(--azul-principal) !important;
+
+    background: var(--azul-claro);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.subasta-footer {
+    background: linear-gradient(
+        135deg,
+        var(--azul-oscuro),
+        var(--azul-principal),
+        var(--azul-hover)
+    );
+
+    color: var(--blanco);
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.subasta-footer h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--blanco);
+}
+
+.subasta-footer h4 {
+    margin-bottom: 15px;
+    color: var(--blanco);
+}
+
+.subasta-footer p {
+    color: var(--blanco);
+    opacity: 0.75;
+    line-height: 1.6;
+}
+
+.subasta-footer a {
+    display: block;
+    color: var(--blanco);
+    opacity: 0.85;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.subasta-footer a:hover {
+    color: var(--dorado);
+    opacity: 1;
+}
+
+.subasta-footer hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    margin: 35px 0 20px;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 14px;
+    color: var(--blanco);
+    opacity: 0.75;
+}
+
+/* =========================================
+   MENÚ RESPONSIVE
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .login-link {
+        display: inline-block;
+
+        margin-left: 0;
+
+        margin-top: 10px;
+    }
+
+    .subasta-navbar .nav-link {
+        padding: 12px 5px !important;
+    }
+}
+
+
+/* =========================================
+   MENSAJE SIN PRODUCTOS
+   ========================================= */
+
+.no-products {
+    text-align: center;
+
+    background: white;
+
+    padding: 50px 20px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.08);
+}
+
+.no-products h3 {
+    margin-bottom: 10px;
+}
+
+.no-products p {
+    color: #6b7280;
+}
+
+
+/* =========================================
+   DESCRIPCIÓN PRODUCTO
+   ========================================= */
+
+.auction-content > p {
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   ANIMACIÓN DE TARJETAS
+   ========================================= */
+
+.auction-card,
+.feature-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.auction-card:hover,
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.12);
+}
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.subasta-navbar {
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--azul-oscuro),
+        var(--azul-principal),
+        var(--azul-hover)
+    );
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.20);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: auto;
+
+    min-height: 72px;
+
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+}
+
+
+/* LOGO */
+
+.logo-subasta {
+    color: white !important;
+
+    text-decoration: none !important;
+
+    font-size: 20px;
+
+    font-weight: 300px;
+
+    white-space: nowrap;
+}
+
+.logo-subasta:hover {
+    color: var(--dorado) !important;
+}
+
+
+/* MENÚ */
+
+.menu-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    flex: 1;
+}
+
+
+.menu-links a:hover {
+    color: var(--azul-principal) !important;
+
+    color: var(--dorado) !important;
+}
+
+
+/* LOGIN */
+
+.auth-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.auth-links a {
+    color: white !important;
+
+    text-decoration: none !important;
+
+    padding: 10px 15px;
+
+    border-radius: 7px;
+
+    font-weight: 600;
+}
+
+.auth-links a:first-child {
+    border: 1px solid #9ca3af;
+}
+
+.auth-links a:last-child {
+    background: var(--dorado);
+
+    color: var(--texto) !important;
+}
+
+.auth-links a:hover {
+    opacity: 0.85;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.subasta-footer {
+    background: linear-gradient(
+        135deg,
+        var(--azul-oscuro),
+        var(--azul-principal),
+        var(--azul-hover)
+    );
+
+    color: var(--blanco);
+
+    margin-top: 0;
+}
+.footer-container {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 55px 30px;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr;
+
+    gap: 50px;
+}
+
+.footer-column h3 {
+    color: white;
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+.footer-column h4 {
+    color: white;
+
+    font-size: 17px;
+
+    margin-bottom: 18px;
+}
+
+.footer-column p {
+    color: #9ca3af;
+
+    line-height: 1.6;
+}
+
+.footer-column a {
+    display: block;
+
+    color: #d1d5db !important;
+
+    text-decoration: none !important;
+
+    margin-bottom: 12px;
+
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--dorado) !important;
+}
+
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: #9ca3af;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar-container {
+        flex-wrap: wrap;
+
+        padding: 15px 20px;
+    }
+
+    .menu-links {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .auth-links {
+        margin-left: auto;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar-container {
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .menu-links {
+        flex-direction: column;
+    }
+
+    .auth-links {
+        margin: 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+   background: transparent;
+
+    color: white;
+    padding: 60px 20px;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    opacity: 0;
+    animation: cambiarImagen 15s infinite;
+}
+
+/* IMAGEN 1 */
+.slide-1 {
+    background-image: url('/images/producto1.png');
+    animation-delay: 0s;
+}
+
+/* IMAGEN 2 */
+.slide-2 {
+    background-image: url('/images/producto2.png');
+    animation-delay: 7.5s;
+}
+
+/* IMAGEN 3 
+.slide-3 {
+    background-image: url('/images/logo-subasta1.png');
+    animation-delay: 10s;
+}
+*/
+
+/* Animación */
+@keyframes cambiarImagen {
+
+    0% {
+        opacity: 1;
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    95% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: white;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.hero-content p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.15);
+
+    margin-bottom: 20px;
+
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 58px;
+    margin: 10px 0 20px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #dbeafe;
+}
+
+.hero-buttons {
+    margin-top: 32px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    flex-wrap: wrap;
+}
+
+.btn-main,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 160px;
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+    font-size: 15px;
+
+    transition: all 0.25s ease;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-main {
+    background: var(--dorado);
+    color: var(--texto);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn-main:hover {
+    background: var(--dorado-hover);
+    transform: translateY(-3px);
+
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.30);
+}
+
+/* BOTÓN SECUNDARIO */
+.btn-outline {
+    border: 2px solid white;
+    color: white;
+
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--azul-principal);
+
+    transform: translateY(-3px);
+}
+/* SECCIONES */
+
+.features {
+    padding: 65px 7%;
+    background: var(--azul-claro);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    font-size: 16px;
+    color: var(--gris);
+    margin: 0;
+}
+/* TARJETAS */
+
+
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: var(--blanco);
+
+    padding: 35px 25px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--azul-principal);
+
+    box-shadow: 0 12px 28px rgba(11, 94, 215, 0.14);
+}
+
+.feature-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.12);
+}
+
+.feature-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--gris);
+
+    line-height: 1.6;
+    margin: 0;
+}
+/* SUBASTAS */
+
+.auctions-section {
+    padding: 80px 7%;
+
+    background: var(--fondo);
+}
+
+.auction-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.auction-card {
+    background: var(--blanco);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+    transition: all 0.3s ease;
+}
+
+.auction-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--azul-principal);
+
+    box-shadow: 0 12px 30px rgba(11, 94, 215, 0.15);
+}
+.auction-image {
+    height: 210px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 75px;
+
+    background: var(--azul-claro);
+
+    border-bottom: 1px solid #e2e8f0;
+
+    transition: all 0.3s ease;
+}
+
+.auction-image img {
+    max-width: 85%;
+    max-height: 180px;
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.auction-card:hover .auction-image img {
+    transform: scale(1.05);
+}
+
+.auction-card:hover .auction-image {
+    background: #dcecff;
+}
+
+.auction-content {
+    padding: 25px;
+}
+
+.auction-category {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: var(--azul-claro);
+    color: var(--azul-principal);
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.auction-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+
+    color: var(--azul-oscuro);
+
+    margin: 12px 0 10px;
+
+    text-transform: capitalize;
+}
+
+.auction-content p {
+    color: #6b7280;
+
+    margin-bottom: 5px;
+}
+
+.auction-content strong {
+    display: block;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    color: var(--azul-oscuro);
+
+    margin: 5px 0 20px;
+}
+
+.auction-button {
+    display: block;
+    width: 100%;
+
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: var(--azul-principal);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.auction-button:hover {
+    background: var(--azul-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(11, 94, 215, 0.25);
+}
+
+.auction-button:hover {
+    background: #1e40af;
+}
+/* =========================================
+   SUBASTAS
+   ========================================= */
+
+.subastas-page {
+    min-height: 70vh;
+
+    padding: 60px 7%;
+
+    background: var(--fondo);
+}
+
+.subastas-header {
+    max-width: 1200px;
+
+    margin: 0 auto 40px;
+}
+
+.subastas-etiqueta {
+    color: #2450d8;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+.subastas-header h1 {
+    margin: 10px 0;
+
+    font-size: 40px;
+
+    color: var(--texto);
+}
+
+.subastas-header p {
+    color: #6b7280;
+
+    font-size: 17px;
+}
+
+
+/* GRID */
+
+.subastas-grid {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* CARD */
+
+.subasta-card {
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, .07);
+}
+
+.subasta-icono {
+    height: 180px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #dbeafe;
+
+    font-size: 80px;
+}
+
+.subasta-body {
+    padding: 25px;
+}
+
+.subasta-id {
+    color: #2450d8;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.subasta-body h2 {
+    margin: 12px 0 20px;
+
+    font-size: 23px;
+
+    color: var(--texto);
+}
+
+.subasta-dato {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.subasta-dato span {
+    color: #6b7280;
+}
+
+.subasta-precio {
+    color: #ea580c;
+}
+
+.btn-ver-subasta {
+    display: block;
+
+    margin-top: 22px;
+
+    padding: 13px;
+
+    background: #2450d8;
+
+    color: white !important;
+
+    text-align: center;
+
+    text-decoration: none !important;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+}
+
+.btn-ver-subasta:hover {
+    background: #1d4ed8;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .subastas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .subastas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subastas-header h1 {
+        font-size: 32px;
+    }
+}
+.detalle-subasta {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.detalle-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.detalle-etiqueta {
+    display: inline-block;
+    background: #dbe7ff;
+    color: #2148b8;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.detalle-header h1 {
+    font-size: 42px;
+    margin: 20px 0 10px;
+}
+
+.detalle-header p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+.detalle-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.10);
+}
+
+.detalle-icono {
+    height: 250px;
+    background: #dbe9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.detalle-contenido {
+    padding: 40px;
+}
+
+.categoria {
+    color: #2451d6;
+    font-weight: bold;
+}
+
+.detalle-contenido h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.marca {
+    color: #64748b;
+    font-size: 18px;
+}
+
+.precio-box,
+.oferta-box {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f1f3f6;
+}
+
+.precio-box span,
+.oferta-box span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.precio-box strong,
+.oferta-box strong {
+    font-size: 28px;
+}
+
+.oferta-box {
+    background: #e8f0ff;
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 30px;
+    background: #2451d6;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-volver:hover {
+    background: #183da8;
+}
+.hacer-oferta {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 15px;
+}
+
+.hacer-oferta h3 {
+    margin-bottom: 20px;
+}
+
+.hacer-oferta label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.hacer-oferta input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.btn-ofertar {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    background: #2451d6;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mensaje-exito {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+}
+
+.mensaje-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+.historial-ofertas {
+    margin-top: 35px;
+}
+
+.historial-ofertas h3 {
+    margin-bottom: 20px;
+}
+
+.tabla-ofertas {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.fila-oferta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    align-items: center;
+}
+
+.fila-oferta:last-child {
+    border-bottom: none;
+}
+
+.encabezado-oferta {
+    background: #f1f5f9;
+    font-weight: bold;
+}
+
+.fila-oferta strong {
+    color: #2451d6;
+}
+
+.sin-ofertas {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+/* LLAMADO A LA ACCIÓN */
+
+.call-action {
+    text-align: center;
+
+    padding: 80px 20px;
+
+    color: var(--texto);
+
+    color: white;
+}
+
+.call-action h2 {
+    font-size: 35px;
+}
+
+.call-action p {
+    color: #d1d5db;
+
+    margin-bottom: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .feature-grid,
+    .auction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+    .auction-button {
+    display: inline-block !important;
+    position: relative !important;
+    z-index: 9999 !important;
+
+    padding: 14px 30px;
+
+    background: #2450d8;
+    color: white !important;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    text-decoration: none !important;
+
+    cursor: pointer;
+}
+
+.auction-button:hover {
+    background: #1d4ed8;
+}
+
+.alerta-oferta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.alerta-oferta p {
+    margin: 5px 0 0;
+}
+
+.alerta-icono {
+    font-size: 30px;
+}
+
+.alerta-superada {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    color: #856404;
+}
+
+.alerta-exito {
+    background: #d1e7dd;
+    border: 1px solid #198754;
+    color: #0f5132;
+}
+/* =========================
+   ALERTA EMERGENTE
+   ========================= */
+
+.modal-alerta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal-contenido {
+    width: 420px;
+    max-width: 90%;
+    background: white;
+    border-radius: 20px;
+
+    padding: 40px 30px;
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    animation: aparecerAlerta 0.3s ease;
+}
+
+.modal-icono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.modal-contenido h2 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.modal-contenido p {
+    color: #555;
+    font-size: 17px;
+    margin: 20px 0 25px;
+}
+
+.btn-entendido {
+    border: none;
+    background: #2451d6;
+    color: white;
+
+    padding: 13px 35px;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.btn-entendido:hover {
+    background: #183da8;
+}
+
+@keyframes aparecerAlerta {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   CREAR SUBASTA
+   ========================================= */
+
+.crear-subasta-page {
+    min-height: calc(100vh - 85px);
+    padding: 50px 20px;
+    background: #f4f7fb;
+}
+
+.crear-subasta-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 18px;
+    padding: 35px 45px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+.crear-subasta-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 25px;
+}
+
+.icono-subasta {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff3d6;
+    border-radius: 15px;
+    font-size: 34px;
+}
+
+.crear-subasta-header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: var(--texto);
+}
+
+.crear-subasta-header p {
+    margin: 7px 0 0;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.campo-subasta {
+    margin-bottom: 22px;
+}
+
+.campo-subasta label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.campo-subasta select,
+.campo-subasta input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.campo-subasta select:focus,
+.campo-subasta input:focus {
+    outline: none;
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(212, 167, 44, 0.15);
+}
+
+.botones-subasta {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-crear-subasta {
+    border: none;
+    border-color: var(--dorado);
+    color: var(--texto);
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-crear-subasta:hover {
+    border-color: var(--dorado);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-cancelar-subasta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border-radius: 9px;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 600;
+    background: white;
+    transition: 0.2s;
+}
+
+.btn-cancelar-subasta:hover {
+    background: #f3f4f6;
+}
+}
+/* LOGO PRINCIPAL */
+.logo-link {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    height: 70px !important;
+    overflow: hidden !important;
+}
+
+.logo-subasta {
+    width: 210px !important;
+    height: 70px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* =====================================================
+   IDENTIDAD VISUAL - SUBASTAS NACIONAL SAS
+   ===================================================== */
+
+:root {
+    --azul-principal: #0B5ED7;
+    --azul-oscuro: #083B7A;
+    --azul-hover: #084298;
+    --azul-claro: #EAF3FF;
+    --dorado: #D4A72C;
+    --dorado-hover: #B88C1F;
+    --fondo: #F5F7FA;
+    --blanco: #FFFFFF;
+    --texto: #1F2937;
+    --gris: #6B7280;
+}
+
+/* Botones principales */
+.btn-primary {
+    background-color: var(--azul-principal);
+    border-color: var(--azul-principal);
+}
+
+.btn-primary:hover {
+    background-color: var(--azul-hover);
+    border-color: var(--azul-hover);
+}
+
+/* Botones de oferta */
+.auction-button {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.auction-button:hover {
+    background-color: var(--azul-hover);
+    transform: translateY(-2px);
+}
+
+/* Encabezados */
+h1, h2, h3 {
+    color: var(--azul-oscuro);
+}
+
+/* Enlaces */
+a {
+    color: var(--azul-principal);
+}
+
+a:hover {
+    color: var(--azul-hover);
+}
+
+/* Fondo general */
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+/* =====================================================
+   LOGIN - SUBASTAS NACIONAL SAS
+   ===================================================== */
+
+.login-container {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: linear-gradient(
+        135deg,
+        #f5f7fa 0%,
+        #eaf3ff 100%
+    );
+}
+
+/* Tarjeta */
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(8, 59, 122, 0.15);
+    border: 1px solid #e1eaf5;
+}
+
+/* Martillo */
+
+.login-icono {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eaf3ff;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+/* Título */
+
+.login-card h1 {
+    margin: 0;
+    text-align: center;
+    color: #083b7a;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.login-subtitulo {
+    text-align: center;
+    color: #6b7280;
+    margin: 10px 0 30px;
+    font-size: 15px;
+}
+
+.login-subtitulo strong {
+    color: #0b5ed7;
+}
+
+/* Campos */
+
+.campo-login {
+    margin-bottom: 22px;
+}
+
+.campo-login label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.campo-login input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--texto);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.campo-login input:focus {
+    border-color: #0b5ed7;
+    box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12);
+}
+
+.campo-login input::placeholder {
+    color: #9ca3af;
+}
+
+/* Contraseña */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 50px;
+}
+
+.btn-mostrar-password {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 40px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 18px;
+}
+
+.btn-mostrar-password:hover {
+    background: #eaf3ff;
+}
+
+/* Botón */
+
+.btn-login {
+    width: 100%;
+    height: 50px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: #0b5ed7;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-login:hover {
+    background: #083b7a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(11, 94, 215, 0.25);
+}
+
+/* Error */
+
+.login-error {
+    padding: 12px 15px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    font-size: 14px;
+}
+
+/* Separador */
+
+.login-separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.login-separador::before,
+.login-separador::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e5e7eb;
+}
+
+/* Registro */
+
+.login-registro {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.login-registro a {
+    color: #0b5ed7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-registro a:hover {
+    color: var(--dorado);
+    text-decoration: underline;
+}
+
+/* Celular */
+
+@media (max-width: 500px) {
+
+    .login-container {
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+        border-radius: 14px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+}
+/* =====================================================
+   MODAL LOGIN - SUBASTAS NACIONAL SAS
+   ===================================================== */
+
+.login-modal {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* Caja principal */
+
+.login-modal-content {
+    position: relative;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+}
+
+/* Contenido */
+
+.login-modal-body {
+    padding: 38px 40px 35px;
+}
+
+/* Logo */
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-logo img {
+    width: 190px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Botón cerrar */
+
+.login-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    z-index: 10;
+
+    border: none;
+    background: transparent;
+
+    font-size: 32px;
+    line-height: 1;
+
+    color: #777;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.login-close:hover {
+    color: var(--azul-principal);
+    transform: scale(1.1);
+}
+
+/* Registro */
+
+.login-register-text {
+    text-align: center;
+    color: #1F2937;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-register-text a {
+    color: var(--azul-principal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-register-text a:hover {
+    color: #D4A72C;
+}
+
+/* Campos */
+
+.login-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 48px;
+
+    margin-bottom: 16px;
+
+    border: 1px solid #CBD5E1;
+    border-radius: 25px;
+
+    background: #ffffff;
+
+    transition: 0.25s;
+}
+
+.login-input-group:focus-within {
+    color: var(--azul-principal);
+
+    box-shadow:
+        0 0 0 3px rgba(11, 94, 215, 0.12);
+}
+
+/* Icono */
+
+.login-input-icon {
+    width: 45px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Input */
+
+.login-input-group input {
+    flex: 1;
+
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 15px;
+    color: #1F2937;
+
+    padding-right: 45px;
+}
+
+.login-input-group input::placeholder {
+    color: #7B8794;
+}
+
+/* Ojo */
+
+.login-eye {
+    position: absolute;
+    right: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+/* Términos */
+
+.login-terminos {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin: 8px 3px 20px;
+
+    font-size: 14px;
+
+    color: #1F2937;
+}
+
+.login-terminos input {
+    width: 15px;
+    height: 15px;
+
+     accent-color: var(--azul-principal);
+
+    cursor: pointer;
+}
+
+.login-terminos label {
+    cursor: pointer;
+}
+
+.login-terminos a {
+    color: var(--azul-principal);
+    text-decoration: none;
+}
+
+.login-terminos a:hover {
+    text-decoration: underline;
+}
+
+/* Botón iniciar */
+
+.login-submit {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    border-radius: 25px;
+
+    color: var(--azul-principal);
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.login-submit:hover {
+    background: #083B7A;
+
+    box-shadow:
+        0 7px 18px rgba(11, 94, 215, 0.25);
+
+    transform: translateY(-1px);
+}
+
+/* Opciones */
+
+.login-options {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.login-options a {
+    color: #083B7A;
+
+    font-size: 14px;
+
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    color: var(--azul-principal);
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   LOGIN RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 576px) {
+
+    .login-modal-body {
+        padding: 30px 22px 28px;
+    }
+
+    .login-logo img {
+        width: 165px;
+    }
+
+    .login-modal-content {
+        border-radius: 14px;
+    }
+}
+/* =====================================================
+   TITULO PRINCIPAL DEL INICIO
+   ===================================================== */
+
+.hero h1 {
+    color: #ffffff !important;
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.20);
+}
+
+.hero p {
+    color: #ffffff;
+}
+
+/* BUSCADOR PRINCIPAL */
+
+.home-search {
+    display: flex;
+    width: 100%;
+    max-width: 680px;
+    margin: 30px auto;
+    padding: 6px;
+
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 40px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+
+    backdrop-filter: blur(6px);
+}
+
+.home-search input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    padding: 15px 22px;
+
+    border-radius: 35px;
+
+    font-size: 16px;
+    color: var(--texto);
+
+    background: transparent;
+}
+
+.home-search input::placeholder {
+    color: #7b8794;
+}
+
+.home-search button {
+    border: none;
+
+    min-width: 125px;
+    padding: 0 25px;
+
+    border-radius: 35px;
+
+    background: var(--azul-principal);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.home-search button:hover {
+    background: var(--azul-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.20);
+}
+/* =====================================================
+   CATEGORÍAS DEL INICIO
+   ===================================================== */
+
+.category-card {
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blanco);
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    text-decoration: none !important;
+
+    color: var(--azul-oscuro) !important;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.category-card span {
+    font-size: 40px;
+    margin-bottom: 12px;
+
+    transition: transform 0.3s ease;
+}
+
+.category-card strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+
+    background: var(--azul-claro);
+
+    border-color: var(--azul-principal);
+
+    box-shadow: 0 12px 28px rgba(11, 94, 215, 0.15);
+}
+
+.category-card:hover span {
+    transform: scale(1.12);
+}
+
+
+.categories-section {
+    padding: 50px 30px;
+    background: var(--fondo);
+}
+
+.categories-grid {
+    max-width: 1100px;
+    margin: 30px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blanco);
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    text-decoration: none !important;
+    color: var(--azul-oscuro) !important;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.category-card span {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.category-card strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    background: var(--azul-claro);
+    border-color: var(--azul-principal);
+    box-shadow: 0 12px 28px rgba(11, 94, 215, 0.15);
+}
+
+@media (max-width: 900px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.categories-grid {
+    justify-items: stretch;
+}
+
+.category-card:nth-child(5) {
+    grid-column: 2;
+}
+
+.category-card:nth-child(6) {
+    grid-column: 3;
+}
+@media (max-width: 900px) {
+
+    .auction-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .auction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auction-content {
+        padding: 20px;
+    }
+
+}
+.auctions-section .section-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auctions-section .section-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+}
+
+.auctions-section .section-header p {
+    font-size: 16px;
+    color: var(--gris);
+    margin: 0;
+}
+/* =====================================================
+   AJUSTE PROFESIONAL - ENCABEZADO Y HERO
+   No modifica las secciones inferiores
+   ===================================================== */
+
+/* ---------- BARRA DE NAVEGACIÓN ---------- */
+
+nav.navbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+nav.navbar a,
+nav.navbar .nav-link {
+    color: #0B3B78 !important;
+    font-weight: 600;
+}
+
+nav.navbar a:hover,
+nav.navbar .nav-link:hover {
+    color: #0B5ED7 !important;
+}
+
+nav.navbar .navbar-brand {
+    color: #0B3B78 !important;
+}
+
+
+/* ---------- BOTÓN CERRAR SESIÓN ---------- */
+
+nav.navbar button,
+nav.navbar .btn {
+    border-radius: 25px;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero {
+    position: relative;
+    height: 400px;
+    min-height: 400px;
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+
+/* ---------- SLIDER ---------- */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    opacity: 0;
+    animation: cambiarImagen 15s infinite;
+}
+
+
+/* ---------- CAPA OSCURA PARA QUE EL TEXTO SE LEA ---------- */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 38, 82, 0.18);
+
+    pointer-events: none;
+}
+
+
+/* ---------- CONTENIDO DEL HERO ---------- */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+/* ---------- TITULO ---------- */
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: 52px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ---------- TEXTO ---------- */
+
+.hero-content p {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------- BUSCADOR ---------- */
+
+.home-search {
+    width: min(700px, 85%);
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border-radius: 35px;
+
+    padding: 5px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+margin: 25px auto;
+    margin-bottom: 20px;
+}
+
+.home-search input {
+    flex: 1;
+
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    padding: 0 25px;
+
+    font-size: 16px;
+
+    color: #374151;
+
+    background: transparent;
+}
+
+.home-search button {
+    height: 54px;
+
+    padding: 0 32px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #0B5ED7;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.home-search button:hover {
+    background: #084298;
+}
+
+
+/* ---------- BOTONES DEL HERO ---------- */
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-buttons a,
+.hero-buttons button {
+    min-width: 190px;
+    min-height: 54px;
+
+    border-radius: 30px;
+
+    font-weight: 700;
+}
+
+
+/* ---------- PANEL DERECHO ---------- */
+
+.hero-stats {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    z-index: 10;
+
+    width: 22%;
+    min-width: 280px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(8, 59, 122, 0.75),
+        rgba(11, 94, 215, 0.92)
+    );
+
+    clip-path: polygon(
+        22% 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    color: #ffffff;
+}
+
+
+/* ---------- NUMERO +34 ---------- */
+
+.hero-stats strong {
+    font-size: 64px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+
+/* ---------- TEXTO DEL PANEL ---------- */
+
+.hero-stats h3 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+
+    margin: 5px 0 25px;
+}
+
+.hero-stats p {
+    color: #ffffff;
+}
+
+
+/* ---------- FLECHAS ---------- */
+
+.hero-slider button,
+.hero-prev,
+.hero-next {
+    z-index: 20;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1000px) {
+
+    .hero-content {
+        padding-right: 40px;
+    }
+
+    .hero-stats {
+        display: none;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .hero {
+        height: 500px;
+        min-height: 500px;
+    }
+
+    .hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+
+    color: white;
+
+    margin-bottom: 15px;
+
+    white-space: nowrap;
+
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .home-search {
+        width: 90%;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+    font-size: 34px;
+    white-space: normal;
+}
+
+}
+/* ===== BARRA SUPERIOR BLANCA ===== */
+
+.subasta-navbar {
+    background: #ffffff !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.subasta-navbar .nav-link {
+    color: #083B7A !important;
+}
+
+.subasta-navbar .nav-link:hover {
+    color: #0B5ED7 !important;
+    background: transparent !important;
+}
+/* ===== BOTÓN CERRAR SESIÓN ===== */
+
+.subasta-navbar button {
+    background: #0B5ED7 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 12px 24px !important;
+    font-weight: 700 !important;
+}
+/* ===== BOTÓN CERRAR SESIÓN ===== 
+*/
+.subasta-navbar button {
+    background: #0B5ED7 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 12px 24px !important;
+    font-weight: 700 !important;
+}
+/* ===== CORREGIR TEXTO DEL MENÚ ===== */
+
+.subasta-navbar .nav-link {
+    color: #083B7A !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+.subasta-navbar .nav-link:hover {
+    color: #0B5ED7 !important;
+    background: transparent !important;
+}
+
+/* ===== MENÚ AZUL SOBRE BARRA BLANCA ===== */
+
+.subasta-navbar .menu-links a {
+    color: #083B7A !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+.subasta-navbar .menu-links a:hover {
+    color: #0B5ED7 !important;
+    background: transparent !important;
+}
+/* ===== USUARIO ===== 
+*/
+.subasta-navbar .auth-links a {
+    color: #083B7A !important;
+    opacity: 1 !important;
+}
+/* =========================================
+   BARRA BLANCA - AJUSTE FINAL
+   ========================================= */
+
+.subasta-navbar {
+    width: 100% !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10) !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.navbar-container {
+    width: 100% !important;
+    max-width: 1400px !important;
+    min-height: 80px !important;
+
+    margin: 0 auto !important;
+    padding: 0 30px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    box-sizing: border-box !important;
+}
+
+/* LOGO */
+
+.logo-link {
+    flex: 0 0 220px !important;
+    width: 220px !important;
+    height: 70px !important;
+
+    display: flex !important;
+    align-items: center !important;
+}
+
+.logo-subasta {
+    width: 210px !important;
+    height: 70px !important;
+
+    object-fit: contain !important;
+    display: block !important;
+}
+
+
+/* MENÚ */
+
+.menu-links {
+    flex: 1 1 auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 3px !important;
+}
+
+.menu-links a {
+    color: #083B7A !important;
+    text-decoration: none !important;
+
+    padding: 10px 12px !important;
+
+    font-size: 15px !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+}
+
+.menu-links a:hover {
+    color: #0B5ED7 !important;
+    background: transparent !important;
+}
+
+
+/* USUARIO 
+
+.auth-links {
+    flex: 0 0 auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 4px !important;
+}
+
+.auth-links a {
+    color: #083B7A !important;
+    opacity: 1 !important;
+}
+
+
+/* BOTÓN CERRAR SESIÓN 
+
+.auth-links a:last-child {
+    background: #0B5ED7 !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 28px !important;
+
+    padding: 12px 24px !important;
+    white-space: nowrap !important;
+}*/

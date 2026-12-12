@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Subastas Nacional SAS
+    </title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="icon" type="image/png" href="~/images/martillo1.png" />
+   <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <!-- =========================
+         MENÚ
+         ========================= -->
+
+    <header>
+
+        <nav class="subasta-navbar">
+
+            <div class="navbar-container">
+<a asp-controller="Home"
+   asp-action="Index"
+   class="logo-link">
+
+   <img src="~/images/logo-subasta4.png"
+     alt="Subastas Nacional SAS"
+     class="logo-subasta" />
+     </a>
+                <div class="menu-links">
+
+                    <a asp-controller="Home"
+                       asp-action="Index">
+                        Inicio
+                    </a>
+
+                    <a asp-controller="Subastas"
+   asp-action="Index">
+    Subastas
+</a>
+                    <a href="#">
+                        Productos
+                    </a>
+
+                   @if (User.IsInRole("Empleado") || User.IsInRole("Administrador"))
+{
+    <a asp-controller="Productos"
+       asp-action="Create">
+        Publicar producto
+    </a>
+
+    <a asp-controller="Subastas"
+       asp-action="Create">
+        🔨 Crear subasta
+    </a>
+}
+
+                   @if (User.IsInRole("Cliente"))
+{
+    <a asp-controller="Cuenta"
+       asp-action="MisOfertas">
+        Mis ofertas
+    </a>
+
+     
+}
+
+                </div>
+
+
+                <div class="auth-links">
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <span class="usuario-conectado">
+            👤 @User.Identity.Name
+        </span>
+
+        <span class="rol-usuario">
+            (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)
+        </span>
+
+        <form asp-controller="Cuenta"
+              asp-action="Logout"
+              method="post"
+              style="display:inline;">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="btn-cerrar-sesion">
+
+                Cerrar sesión
+
+            </button>
+
+        </form>
+    }
+    else
+    {
+       <a href="#"
+   class="btn-iniciar-sesion"
+   data-bs-toggle="modal"
+   data-bs-target="#loginModal">
+
+    Iniciar sesión
+
+</a>
+
+        <a href="#">
+            Registrarse
+        </a>
+    }
+
+</div>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO
+         ========================= -->
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+
+<!-- =========================
+     MODAL INICIO DE SESIÓN
+     ========================= -->
+
+<div class="modal fade login-modal"
+     id="loginModal"
+     tabindex="-1"
+     aria-labelledby="loginModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content login-modal-content">
+
+            <!-- Botón cerrar -->
+
+            <button type="button"
+                    class="login-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+
+            <div class="login-modal-body">
+
+                <!-- LOGO -->
+
+                <div class="login-logo">
+
+                    <img src="~/images/logo-subasta4.png"
+                         alt="Subastas Nacional SAS" />
+
+                </div>
+
+
+                <!-- REGISTRO -->
+
+                <div class="login-register-text">
+
+                    ¿No tienes una cuenta?
+
+                    <a href="#">
+                        Regístrate
+                    </a>
+
+                </div>
+
+
+                <!-- FORMULARIO -->
+
+                <form asp-controller="Cuenta"
+                      asp-action="Login"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+
+                    <!-- USUARIO -->
+
+                    <div class="login-input-group">
+
+                        <span class="login-input-icon">
+                            👤
+                        </span>
+
+                        <input type="email"
+                               name="correo"
+                               placeholder="Usuario"
+                               autocomplete="email"
+                               required />
+
+                    </div>
+
+
+                    <!-- CONTRASEÑA -->
+
+                    <div class="login-input-group">
+
+                        <span class="login-input-icon">
+                            🔒
+                        </span>
+
+                        <input type="password"
+                               id="modalPassword"
+                               name="password"
+                               placeholder="Contraseña"
+                               autocomplete="current-password"
+                               required />
+
+                        <button type="button"
+                                class="login-eye"
+                                onclick="mostrarPasswordModal()">
+
+                            👁
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- TERMINOS -->
+
+                    <div class="login-terminos">
+
+                        <input type="checkbox"
+                               id="terminosLogin"
+                               required />
+
+                        <label for="terminosLogin">
+
+                            Acepto los
+                            <a href="#">
+                                términos y condiciones
+                            </a>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- BOTÓN -->
+
+                    <button type="submit"
+                            class="login-submit">
+
+                        Iniciar sesión
+
+                    </button>
+
+                </form>
+
+
+                <!-- OPCIONES -->
+
+                <div class="login-options">
+
+                    <a href="#">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+
+                    <a href="#">
+                        ¿Tu usuario está bloqueado?
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer class="subasta-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <h3>
+                    🔨 Subastas Nacional SAS
+                </h3>
+
+                <p>
+                    Compra, vende y participa
+                    en nuestras subastas.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Enlaces
+                </h4>
+
+                <a href="#">
+                    Inicio
+                </a>
+
+                <a asp-controller="Subastas"
+   asp-action="Index">
+    Subastas
+</a>
+
+                <a asp-controller="Productos"
+   asp-action="Index">
+    Productos
+</a>
+
+                <a href="#">
+                    Contacto
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Ayuda
+                </h4>
+
+                <a href="#">
+                    Preguntas frecuentes
+                </a>
+
+                <a href="#">
+                    Términos y condiciones
+                </a>
+
+                <a href="#">
+                    Política de privacidad
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Subastas Nacional SAS -
+            Todos los derechos reservados.
+
+        </div>
+
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+</body>
+
+</html>

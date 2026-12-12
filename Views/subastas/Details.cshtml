@@ -1,0 +1,587 @@
+
+@model SubastaMorasas.Models.SubastaProductoViewModel
+
+@{
+    ViewData["Title"] = "Detalle de subasta";
+}
+
+<div class="detalle-subasta">
+
+    <div class="detalle-header">
+
+        <span class="detalle-etiqueta">
+            🔨 SUBASTAMORASAS
+        </span>
+
+        <h1>Subasta #@Model.IdSubasta</h1>
+
+        <p>
+            Realiza tu mejor oferta por este producto.
+        </p>
+
+    </div>
+
+    <div class="detalle-card">
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div id="modalOferta" class="modal-alerta">
+
+                <div class="modal-contenido">
+
+                    <div class="modal-icono">
+                        ✅
+                    </div>
+
+                    <h2>
+                        ¡Oferta registrada!
+                    </h2>
+
+                    <p>
+                        @TempData["Mensaje"]
+                    </p>
+
+                    <button type="button"
+                            class="btn-entendido"
+                            onclick="cerrarAlerta()">
+                        Entendido
+                    </button>
+
+                </div>
+
+            </div>
+        }
+
+        <div class="detalle-icono">
+            📦
+        </div>
+
+        <div class="detalle-contenido">
+
+            <span class="categoria">
+                @Model.Categoria
+            </span>
+
+            <h2>
+                @Model.NombreProducto
+            </h2>
+
+            <p class="marca">
+                Marca:
+                <strong>@Model.Marca</strong>
+            </p>
+
+            <p>
+                Cantidad disponible:
+                <strong>@Model.Cantidad</strong>
+            </p>
+
+            <div class="precio-box">
+
+                <span>
+                    Precio base
+                </span>
+
+                <strong>
+                    $@Model.PrecioBase.ToString("N0")
+                </strong>
+
+            </div>
+
+            <div class="oferta-box">
+
+                @if (Model.Ofertas.Any())
+                {
+                    <div id="historialOfertas" class="tabla-ofertas">
+
+                        @foreach (var oferta in Model.Ofertas)
+                        {
+                            <div class="fila-oferta">
+
+                                <span>
+                                    @oferta.IdClienteNavigation.Nombre
+                                    @oferta.IdClienteNavigation.Apellido
+                                </span>
+
+                                <strong>
+                                    $@oferta.Monto.ToString("N0")
+                                </strong>
+
+                                <span>
+                                    @oferta.FechaOferta.ToString("dd/MM/yyyy HH:mm")
+                                </span>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <div class="sin-ofertas">
+
+                        <p>
+                            🔔 Todavía no hay ofertas para esta subasta.
+                        </p>
+
+                    </div>
+                }
+
+                <div class="precio-box">
+
+                    <span>
+                        Oferta actual
+                    </span>
+
+                    <strong id="ofertaActual">
+                        $@Model.OfertaActual.ToString("N0")
+                    </strong>
+
+                </div>
+
+                <!-- HACER UNA OFERTA -->
+
+                <div class="hacer-oferta">
+
+                    <h3>
+                        💰 Hacer una oferta
+                    </h3>
+
+                    <form asp-controller="Subastas"
+                          asp-action="Ofertar"
+                          method="post">
+
+                        <input type="hidden"
+                               name="idSubasta"
+                               value="@Model.IdSubasta" />
+
+                        <label for="monto">
+                            Ingresa tu oferta
+                        </label>
+
+                        <input type="number"
+                               id="monto"
+                               name="monto"
+                               step="1"
+                               min="1"
+                               inputmode="numeric"
+                               required />
+
+                        <button type="submit"
+                                class="btn-ofertar">
+                            💰 Ofertar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- VOLVER -->
+
+            <a asp-controller="Subastas"
+               asp-action="Index"
+               class="btn-volver">
+                ← Volver a subastas
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ESTILOS DEL MODAL -->
+<!-- ===================================================== -->
+
+<style>
+
+    .modal-alerta {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: rgba(0, 0, 0, 0.70) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        z-index: 999999 !important;
+    }
+
+    .modal-contenido {
+        width: 430px !important;
+        max-width: 90% !important;
+        background: white !important;
+        border-radius: 20px !important;
+        padding: 40px 30px !important;
+        text-align: center !important;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.40) !important;
+        animation: aparecerModal 0.3s ease !important;
+    }
+
+    .modal-icono {
+        font-size: 65px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .modal-contenido h2 {
+        font-size: 28px !important;
+        margin: 10px 0 15px !important;
+        color: #111827 !important;
+    }
+
+    .modal-contenido p {
+        font-size: 17px !important;
+        color: #4b5563 !important;
+        margin-bottom: 25px !important;
+    }
+
+    .modal-contenido strong {
+        color: #2451d6 !important;
+        font-size: 20px !important;
+    }
+
+    .btn-entendido {
+        border: none !important;
+        background: #2451d6 !important;
+        color: white !important;
+        padding: 13px 35px !important;
+        border-radius: 8px !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
+        cursor: pointer !important;
+    }
+
+    .btn-entendido:hover {
+        background: #183da8 !important;
+    }
+
+    @@keyframes aparecerModal {
+        from {
+            opacity: 0;
+            transform: scale(0.75);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+</style>
+
+<!-- ===================================================== -->
+<!-- CARGAR SIGNALR -->
+<!-- ===================================================== -->
+
+<script src="~/lib/signalr.min.js"></script>
+
+<!-- ===================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ===================================================== -->
+
+<script>
+
+    /*
+        CERRAR MENSAJE DE OFERTA REGISTRADA
+    */
+
+    function cerrarAlerta() {
+
+        const modal =
+            document.getElementById("modalOferta");
+
+        if (modal) {
+
+            modal.style.opacity = "0";
+
+            setTimeout(function () {
+                modal.remove();
+            }, 200);
+
+        }
+
+    }
+
+
+    /*
+        ID DE LA SUBASTA Y DEL CLIENTE ACTUAL
+    */
+
+    const idSubasta = @Model.IdSubasta;
+
+const miCliente = @(ViewBag.MiClienteId ?? 0);
+
+const miClienteActual = Number(miCliente);
+
+console.log("USUARIO AUTENTICADO:", "@(User.Identity?.Name ?? "SIN USUARIO")");
+
+console.log("ID CLIENTE DESDE SERVIDOR:", miCliente);
+
+
+    /*
+        CONEXIÓN SIGNALR
+    */
+
+    const conexion =
+        new signalR.HubConnectionBuilder()
+            .withUrl("/subastaHub")
+            .withAutomaticReconnect()
+            .build();
+
+
+    /*
+        RECIBIR NUEVAS OFERTAS
+    */
+
+    conexion.on("NuevaOferta", function (
+        monto,
+        nuevoCliente,
+        clienteSuperado,
+        nombreCliente,
+        apellidoCliente
+    ) {
+
+        console.log("Nueva oferta:", monto);
+
+        console.log("Nuevo cliente:", nuevoCliente);
+
+        console.log("Cliente superado:", clienteSuperado);
+
+        /*
+            ACTUALIZAR HISTORIAL
+        */
+
+        const historial =
+            document.getElementById("historialOfertas");
+
+        if (historial) {
+
+            const nuevaFila =
+                document.createElement("div");
+
+            nuevaFila.className = "fila-oferta";
+
+            const ahora = new Date();
+
+            const fecha =
+                ahora.toLocaleDateString("es-CO") +
+                " " +
+                ahora.toLocaleTimeString("es-CO", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            nuevaFila.innerHTML = `
+                <span>
+                    ${nombreCliente} ${apellidoCliente}
+                </span>
+
+                <strong>
+                    $${Number(monto).toLocaleString("es-CO")}
+                </strong>
+
+                <span>
+                    ${fecha}
+                </span>
+            `;
+
+            historial.insertBefore(
+                nuevaFila,
+                historial.firstChild
+            );
+
+        }
+
+
+        /*
+            ACTUALIZAR OFERTA ACTUAL
+        */
+
+        const ofertaActual =
+            document.getElementById("ofertaActual");
+
+        if (ofertaActual) {
+
+            ofertaActual.textContent =
+                "$" + Number(monto).toLocaleString("es-CO");
+
+        }
+
+
+        /*
+            COMPROBAR SI EL CLIENTE ACTUAL
+            FUE SUPERADO POR OTRO PARTICIPANTE
+        */
+
+        console.log("MI CLIENTE:", miClienteActual);
+
+        console.log("CLIENTE SUPERADO:", clienteSuperado);
+
+
+        if (
+            miClienteActual > 0 &&
+            miClienteActual === Number(clienteSuperado)
+        ) {
+
+            console.log("MOSTRANDO ALERTA");
+
+            mostrarAlertaSuperada(monto);
+
+        }
+
+    });
+
+
+    /*
+        CREAR ALERTA DE OFERTA SUPERADA
+    */
+
+    function mostrarAlertaSuperada(monto) {
+
+        /*
+            ELIMINAR ALERTA ANTERIOR
+        */
+
+        const alertaExistente =
+            document.getElementById("alertaTiempoReal");
+
+        if (alertaExistente) {
+            alertaExistente.remove();
+        }
+
+
+        /*
+            CREAR ALERTA
+        */
+
+        const alerta =
+            document.createElement("div");
+
+        alerta.id = "alertaTiempoReal";
+
+
+        /*
+            CONTENIDO DEL MODAL
+        */
+
+        alerta.innerHTML = `
+
+            <div class="modal-alerta">
+
+                <div class="modal-contenido">
+
+                    <div class="modal-icono">
+                        ⚠️
+                    </div>
+
+                    <h2>
+                        ¡Tu oferta fue superada!
+                    </h2>
+
+                    <p>
+                        Otro participante realizó
+                        una oferta de:
+                    </p>
+
+                    <strong id="montoOfertaSuperada"></strong>
+
+                    <br><br>
+
+                    <button
+                        type="button"
+                        class="btn-entendido"
+                        onclick="cerrarAlertaTiempoReal()">
+
+                        Entendido
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        /*
+            AGREGAR AL BODY
+        */
+
+        document.body.appendChild(alerta);
+
+
+        /*
+            MOSTRAR MONTO
+        */
+
+        const montoElemento =
+            document.getElementById("montoOfertaSuperada");
+
+        if (montoElemento) {
+
+            montoElemento.textContent =
+                "$" + Number(monto).toLocaleString("es-CO");
+
+        }
+
+    }
+
+
+    /*
+        CERRAR ALERTA DE OFERTA SUPERADA
+    */
+
+    function cerrarAlertaTiempoReal() {
+
+        const alerta =
+            document.getElementById("alertaTiempoReal");
+
+        if (alerta) {
+            alerta.remove();
+        }
+
+    }
+
+
+    /*
+        INICIAR SIGNALR
+    */
+
+    conexion.start()
+
+        .then(function () {
+
+            console.log(
+                "Conectado a la subasta " + idSubasta
+            );
+
+            return conexion.invoke(
+                "UnirseASubasta",
+                idSubasta
+            );
+
+        })
+
+        .then(function () {
+
+            console.log(
+                "Unido correctamente al grupo de la subasta " +
+                idSubasta
+            );
+
+        })
+
+        .catch(function (error) {
+
+            console.error(
+                "Error al conectar con la subasta:",
+                error
+            );
+
+        });
+
+</script>

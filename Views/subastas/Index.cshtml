@@ -1,0 +1,92 @@
+@model IEnumerable<SubastaMorasas.Models.SubastaProductoViewModel>
+
+@{
+    ViewData["Title"] = "Subastas";
+}
+
+<section class="subastas-page">
+
+    <div class="subastas-header">
+
+        <span class="subastas-etiqueta">
+            🔨 SUBASTAMORASAS
+        </span>
+
+        <h1>Subastas disponibles</h1>
+
+        <p>
+            Encuentra productos y realiza tu mejor oferta.
+        </p>
+
+    </div>
+
+
+    <div class="subastas-grid">
+
+        @foreach (var subasta in Model)
+        {
+            <article class="subasta-card">
+
+                <div class="subasta-icono">
+                    📦
+                </div>
+
+                <div class="subasta-body">
+
+                    <span class="subasta-id">
+                        SUBASTA #@subasta.IdSubasta
+                    </span>
+
+                    <h2>
+                        @subasta.NombreProducto
+                    </h2>
+
+                    <p class="producto-descripcion">
+                        @subasta.Marca · @subasta.Categoria
+                    </p>
+
+                    <div class="subasta-dato">
+
+                        <span>Cantidad</span>
+
+                        <strong>
+                            @subasta.Cantidad
+                        </strong>
+
+                    </div>
+
+                    <div class="subasta-dato">
+
+                        <span>Precio base</span>
+
+                        <strong>
+                            $@subasta.PrecioBase.ToString("N0")
+                        </strong>
+
+                    </div>
+
+                    <div class="subasta-dato">
+
+                        <span>Oferta actual</span>
+
+                        <strong class="subasta-precio">
+                            $@subasta.OfertaActual.ToString("N0")
+                        </strong>
+
+                    </div>
+
+                    <a href="/Subastas/Details/@subasta.IdSubasta"
+                       class="btn-ver-subasta">
+
+                        🔨 Ver subasta
+
+                    </a>
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+</section>

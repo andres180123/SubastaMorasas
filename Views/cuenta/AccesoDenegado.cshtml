@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div style="
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+">
+
+    <div style="
+        background: white;
+        padding: 50px;
+        border-radius: 20px;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    ">
+
+        <div style="font-size: 70px;">
+            🔒
+        </div>
+
+        <h1>
+            Acceso denegado
+        </h1>
+
+        <p>
+            No tienes permisos para acceder a esta sección.
+        </p>
+
+        <p>
+            Tu usuario no cuenta con el rol necesario.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           style="
+                display: inline-block;
+                margin-top: 20px;
+                padding: 12px 25px;
+                background: #2855d9;
+                color: white;
+                text-decoration: none;
+                border-radius: 8px;
+           ">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</div>
